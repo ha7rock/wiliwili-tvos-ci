@@ -2,7 +2,7 @@
 
 将第三方 B 站客户端 [wiliwili](https://github.com/xfangfang/wiliwili) 移植到 Apple TV（tvOS 14+）的补丁集与 CI 构建流水线。
 
-**当前状态：可日常使用。** 真机（Apple TV 4K）+ 蓝牙游戏手柄实测：浏览、搜索、扫码登录、视频/弹幕播放、设置均正常；App 图标与 Top Shelf 已就位。Siri Remote 遥控器的原生交互适配尚未开展（见 Roadmap）。
+**当前状态：主体可日常使用，Siri Remote 基础适配收口中。** 真机（Apple TV 4K）+ 蓝牙游戏手柄实测：浏览、搜索、扫码登录、视频/弹幕播放、设置均正常；App 图标与 Top Shelf 已就位。WP12 v5 正在解决方向点按被同时识别为确定的问题。
 
 > 本项目为个人学习与自用性质的社区移植，与 bilibili 及 wiliwili 官方无关。安装到真机需自备 Apple ID 开发者签名。
 
@@ -27,17 +27,18 @@
 |---|---|---|
 | 0002 | wiliwili | tvOS 构建使能：CMake 分支、tvOS Info.plist、源码级 `TVOS` 宏隔离（含修复上游 `ios_bundle` 参数错位） |
 | 0003 | wiliwili | 默认启用自带 TV 模式（自动全屏 + TV 版播放 OSD） |
-| 0004 | borealis | SDL tvOS 输入 hint（遥控器暴露为手柄、禁用旋转） |
+| 0004 | borealis | SDL tvOS 输入基础 hint（接管 Menu、禁用旋转） |
 | 0005 | wiliwili | 渲染循环 60fps 兜底限帧（修模拟器无 vsync 阻塞时 CPU 100%） |
 | 0006 | borealis | 顶层按 B 直接退出回主屏（tvOS 无"退出应用"范式，原确认框逻辑会卡白屏） |
 | 0007 | wiliwili | 配置原子写入 + 崩溃标记自愈（保登录态重置设置，杜绝崩溃后黑屏死循环） |
 | 0009 | wiliwili | 退出路径清理 |
+| 0010 | borealis | Siri Remote 改走 UIKit press → SDL keyboard，系统级区分方向/Select/Menu |
 
 移植全程的踩坑记录（依赖装配矩阵、CMake pkg-config 吞 `-framework`、actool Brand Assets 结构、curl 交叉编译 try_run 等）见 `docs/`。
 
 ## Roadmap / 非目标
 
-- Siri Remote 目前仅基础可用；原生遥控交互经评估需重写表现层，不在本项目范围（可复用的业务层资产清单见 docs）
+- Siri Remote v5 待真机验证基础上下左右/确定/返回；惯性滑动、长按和完整原生焦点体验不在本轮范围
 - 不上架 App Store，不提供绕过签名的分发
 
 ## 致谢

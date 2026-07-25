@@ -93,10 +93,26 @@
 
 未提供图标时仍可生成 **未签名/未上架** 的可编译工程用于验证。
 
-## 应用顺序
+## 当前完整补丁栈与应用顺序
+
+> 上文“borealis 无需改动”仅是 WP3 初始构建使能阶段的历史结论。后续输入与退出适配已增加 borealis 补丁。
+
+wiliwili 根目录：
 
 ```bash
-cd wiliwili
 git apply patches/0002-wiliwili-tvos.patch
+git apply patches/0003-wiliwili-tvos-input.patch
+git apply patches/0005-wiliwili-render-throttle.patch
+git apply patches/0007-wiliwili-tvos-resilience.patch
+git apply patches/0009-wiliwili-tvos-quitapp-noop.patch
 ```
-（0001 省略，borealis 子模块无需 patch。）
+
+borealis 子模块目录：
+
+```bash
+git apply patches/0004-borealis-tvos-input.patch
+git apply patches/0006-borealis-tvos-exit-menu.patch
+git apply patches/0010-borealis-tvos-siri-remote.patch
+```
+
+`0010` 当前为 WP12 v5：把 Siri Remote 从 joystick 模式切到 SDL 官方 UIKit press → keyboard 模式，由系统区分 Arrow / Select / Menu；蓝牙/MFi 手柄路径不变。
