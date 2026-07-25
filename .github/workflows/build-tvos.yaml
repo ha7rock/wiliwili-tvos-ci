@@ -227,6 +227,22 @@ jobs:
             echo "0009 applied" | tee -a "${LOG_DIR}/03e-patch-quitapp.log"
           fi
 
+      - name: Apply Siri Remote Play/Pause patch (WP13 / 0011 wiliwili)
+        run: |
+          set -euo pipefail
+          # UIKit/SDL 在 keyboard 模式下把遥控器播放/暂停键送成 SDL_SCANCODE_PAUSE。
+          # 0011 在播放器公共 action 层增加 tvOS-only BRLS_KBD_KEY_PAUSE 直达 togglePlay，
+          # 同时保留桌面端默认 Space 和用户自定义快捷键。
+          P11="${GITHUB_WORKSPACE}/patches/0011-wiliwili-tvos-play-pause.patch"
+          test -f "${P11}" || { echo "patch not found: ${P11}"; exit 1; }
+          if git -C "${SRC_DIR}" apply --reverse --check "${P11}" >/dev/null 2>&1; then
+            echo "0011 already applied" | tee "${LOG_DIR}/03g-patch-play-pause.log"
+          else
+            git -C "${SRC_DIR}" apply --check "${P11}" 2>&1 | tee "${LOG_DIR}/03g-patch-play-pause.log"
+            git -C "${SRC_DIR}" apply "${P11}"
+            echo "0011 applied" | tee -a "${LOG_DIR}/03g-patch-play-pause.log"
+          fi
+
       - name: Build libromfs-generator (host tool, required by USE_LIBROMFS)
         run: |
           set -euo pipefail

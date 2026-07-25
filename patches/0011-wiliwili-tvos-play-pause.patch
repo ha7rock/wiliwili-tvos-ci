@@ -1,0 +1,33 @@
+diff --git a/wiliwili/source/view/video_view.cpp b/wiliwili/source/view/video_view.cpp
+index 66cb5c2..49aeda8 100644
+--- a/wiliwili/source/view/video_view.cpp
++++ b/wiliwili/source/view/video_view.cpp
+@@ -1670,12 +1670,22 @@ void VideoView::onChildFocusGained(View* directChild, View* focusedView) {
+ float VideoView::getRealDuration() { return real_duration > 0 ? (float)real_duration : (float)mpvCore->duration; }
+ 
+ void VideoView::registerCommonActions(brls::Activity* activity) {
+-    activity->registerAction(
+-        ShortcutHelper::getVideoPause(), [this](...) -> bool {
+-            CHECK_OSD(true);
+-            this->togglePlay();
+-            return true;
+-        });
++    auto pauseFunc = [this](...) -> bool {
++        CHECK_OSD(true);
++        this->togglePlay();
++        return true;
++    };
++    auto pauseShortcut = ShortcutHelper::getVideoPause();
++    activity->registerAction(pauseShortcut, pauseFunc);
++#if defined(TVOS)
++    // SDL's UIKit keyboard path maps the Siri Remote Play/Pause press to
++    // SDL_SCANCODE_PAUSE -> BRLS_KBD_KEY_PAUSE. Keep the configurable desktop
++    // shortcut (Space by default) and add the physical media key as a tvOS-only
++    // direct action, independent of OSD focus and the user's shortcut setting.
++    if (pauseShortcut.code != brls::BRLS_KBD_KEY_PAUSE || pauseShortcut.mod != brls::BRLS_KBD_MODIFIER_NONE) {
++        activity->registerAction(brls::BrlsKeyCombination{brls::BRLS_KBD_KEY_PAUSE}, pauseFunc);
++    }
++#endif
+     activity->registerAction(
+         ShortcutHelper::getVolumeUp(), [this](...) -> bool {
+             CHECK_OSD(true);
