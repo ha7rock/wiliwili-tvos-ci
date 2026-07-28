@@ -121,4 +121,4 @@ git apply patches/0010-borealis-tvos-siri-remote.patch
 
 `0011` 是 WP13 feature 分支改动：把 UIKit/SDL 产生的 Pause scancode 注册为 tvOS-only 播放器 action，直达 `togglePlay()`，同时保留桌面 Space 与用户自定义快捷键。
 
-`0012` 是 WP14 tvOS 焦点增强：上游右下刷新按钮原本只供触屏/鼠标点击；tvOS 下将其加入焦点链，并允许从任意一行的实际最右视频卡片继续按 RIGHT 进入，按 LEFT 返回此前列表焦点。非 tvOS 平台行为不变。
+`0012` 是 WP14 tvOS 焦点增强：上游右下刷新按钮原本只供触屏/鼠标点击；tvOS 下将其加入焦点链，并允许从任意一行的实际最右视频卡片继续按 RIGHT 进入，按 LEFT 返回此前列表焦点。通过该按钮刷新完成后，焦点落到新列表左上角第一项；手柄 X 的既有刷新与焦点行为不变。非 tvOS 平台行为不变。

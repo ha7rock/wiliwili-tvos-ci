@@ -19,6 +19,8 @@ route for Siri Remote users while preserving the original behavior elsewhere.
 - This also handles an incomplete final row.
 - From Refresh, press LEFT to return to the grid's last focused card.
 - Press Select on Refresh to run the existing refresh callback.
+- After refreshed videos load, focus moves to the first video at the top-left.
+- Loading, empty, and error states do not leave a stale pending focus jump.
 - The existing game-controller X action remains unchanged.
 - Non-tvOS builds keep the upstream touch-only refresh button.
 
@@ -28,6 +30,8 @@ route for Siri Remote users while preserving the original behavior elsewhere.
 2. Test an incomplete final row.
 3. Test LEFT from Refresh returns to the originating list focus.
 4. Test Select refreshes once and shows the existing rotation animation.
-5. Test non-rightmost cards continue normal horizontal navigation.
-6. Regress Siri Remote four directions, Select, Menu, and Play/Pause.
-7. Regress game-controller X refresh.
+5. Confirm focus lands on the refreshed top-left video, not the Recommend tab.
+6. Test empty/error refresh does not affect focus after a later list update.
+7. Test non-rightmost cards continue normal horizontal navigation.
+8. Regress Siri Remote four directions, Select, Menu, and Play/Pause.
+9. Regress game-controller X refresh and its existing focus behavior.

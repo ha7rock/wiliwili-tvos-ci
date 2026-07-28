@@ -34,7 +34,7 @@
 | 0009 | wiliwili | 退出路径清理 |
 | 0010 | borealis | Siri Remote 改走 UIKit press → SDL keyboard，系统级区分方向/Select/Menu |
 | 0011 | wiliwili | Siri Remote Play/Pause（Pause scancode）直达播放器 `togglePlay()` |
-| 0012 | wiliwili | tvOS 视频列表最右卡片继续按右进入刷新按钮，按左返回列表焦点 |
+| 0012 | wiliwili | tvOS 视频列表最右卡片继续按右进入刷新按钮；刷新完成后聚焦新列表左上角第一项 |
 
 移植全程的踩坑记录（依赖装配矩阵、CMake pkg-config 吞 `-framework`、actool Brand Assets 结构、curl 交叉编译 try_run 等）见 `docs/`。
 

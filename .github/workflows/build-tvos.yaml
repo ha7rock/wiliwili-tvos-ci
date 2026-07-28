@@ -248,6 +248,7 @@ jobs:
           set -euo pipefail
           # 上游右下刷新按钮是触屏入口，默认不参与焦点导航。0012 仅在 TVOS 下让按钮
           # 可聚焦，并把任意一行最右侧卡片的 RIGHT 路由到按钮；LEFT 返回列表焦点。
+          # 通过按钮刷新完成后聚焦新列表左上角第一项；手柄 X 的既有行为保持不变。
           P12="${GITHUB_WORKSPACE}/patches/0012-wiliwili-tvos-refresh-focus.patch"
           test -f "${P12}" || { echo "patch not found: ${P12}"; exit 1; }
           if git -C "${SRC_DIR}" apply --reverse --check "${P12}" >/dev/null 2>&1; then
