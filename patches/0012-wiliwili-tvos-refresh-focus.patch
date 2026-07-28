@@ -1,0 +1,57 @@
+diff --git a/wiliwili/source/view/recycling_grid.cpp b/wiliwili/source/view/recycling_grid.cpp
+index bfc75f6..168b64d 100644
+--- a/wiliwili/source/view/recycling_grid.cpp
++++ b/wiliwili/source/view/recycling_grid.cpp
+@@ -5,3 +5,4 @@
++#include <algorithm>
+ #include <utility>
+ #include "view/recycling_grid.hpp"
+ #include "view/button_refresh.hpp"
+@@ -83,6 +84,11 @@ RecyclingGrid::RecyclingGrid() {
+     this->refreshButton = new ButtonRefresh();
+     this->refreshButton->detach();
+     this->refreshButton->setVisibility(brls::Visibility::GONE);
++#if defined(TVOS)
++    // Keep upstream touch-only behavior elsewhere; only RecyclingGrid exposes
++    // its refresh affordance to the tvOS focus system.
++    this->refreshButton->setFocusable(true);
++#endif
+     this->refreshButton->registerClickAction([this](...) {
+         if (this->refreshAction) this->refreshAction();
+         return true;
+@@ -96,5 +102,10 @@ RecyclingGrid::RecyclingGrid() {
+     // Create content box
+     this->contentBox = new RecyclingGridContentBox(this);
+     this->setContentView(this->contentBox);
++#if defined(TVOS)
++    // RIGHT enters the detached refresh button; LEFT returns to the grid's
++    // last focused cell through the content box.
++    this->refreshButton->setCustomNavigationRoute(brls::FocusDirection::LEFT, this->contentBox);
++#endif
+-
++
+     this->registerFloatXMLAttribute("itemHeight", [this](float value) {
+@@ -561,4 +572,22 @@ void RecyclingGrid::forceRequestNextPage() { this->requestNextPage = false; }
+ brls::View* RecyclingGrid::getNextCellFocus(brls::FocusDirection direction, brls::View* currentView) {
+     void* parentUserData = currentView->getParentUserData();
+-
++
++#if defined(TVOS)
++    // The upstream refresh button was added for touch users and is detached
++    // from the grid layout. On tvOS, pressing RIGHT again from the actual
++    // rightmost item in any row moves focus to that visible refresh button.
++    if (this->contentBox->getAxis() == brls::Axis::ROW && direction == brls::FocusDirection::RIGHT &&
++        this->dataSource && this->refreshButton && this->refreshButton->isFocusable()) {
++        const size_t currentIndex = *((size_t*)parentUserData);
++        const size_t itemCount    = this->dataSource->getItemCount();
++
++        if (itemCount > 0 && this->spanCount > 0) {
++            const size_t columnCount = static_cast<size_t>(this->spanCount);
++            const size_t rowStart = currentIndex / columnCount * columnCount;
++            const size_t rowEnd   = std::min(rowStart + columnCount, itemCount) - 1;
++            if (currentIndex == rowEnd) return this->refreshButton;
++        }
++    }
++#endif
++
+     // Allow up and down when axis is ROW

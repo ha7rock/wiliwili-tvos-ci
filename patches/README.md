@@ -106,6 +106,7 @@ git apply patches/0005-wiliwili-render-throttle.patch
 git apply patches/0007-wiliwili-tvos-resilience.patch
 git apply patches/0009-wiliwili-tvos-quitapp-noop.patch
 git apply patches/0011-wiliwili-tvos-play-pause.patch
+git apply patches/0012-wiliwili-tvos-refresh-focus.patch
 ```
 
 borealis 子模块目录：
@@ -119,3 +120,5 @@ git apply patches/0010-borealis-tvos-siri-remote.patch
 `0010` 是 WP12 v5 稳定基线：把 Siri Remote 从 joystick 模式切到 SDL 官方 UIKit press → keyboard 模式，由系统区分 Arrow / Select / Menu；蓝牙/MFi 手柄路径不变。
 
 `0011` 是 WP13 feature 分支改动：把 UIKit/SDL 产生的 Pause scancode 注册为 tvOS-only 播放器 action，直达 `togglePlay()`，同时保留桌面 Space 与用户自定义快捷键。
+
+`0012` 是 WP14 tvOS 焦点增强：上游右下刷新按钮原本只供触屏/鼠标点击；tvOS 下将其加入焦点链，并允许从任意一行的实际最右视频卡片继续按 RIGHT 进入，按 LEFT 返回此前列表焦点。非 tvOS 平台行为不变。

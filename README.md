@@ -2,7 +2,7 @@
 
 将第三方 B 站客户端 [wiliwili](https://github.com/xfangfang/wiliwili) 移植到 Apple TV（tvOS 14+）的补丁集与 CI 构建流水线。
 
-**当前状态：主体与 Siri Remote 基础导航已可日常使用。** 稳定基线为 `main@4eb4798`；`feature/siri-remote-play-pause` 分支继续开发遥控器播放/暂停实体键。真机（Apple TV 4K）浏览、搜索、扫码登录、视频/弹幕播放、设置、四方向/Select/Menu 均正常。
+**当前状态：主体与 Siri Remote 基础导航已可日常使用。** 稳定基线为 `main@4eb4798`；WP13 已在 feature 分支加入播放/暂停实体键，WP14 分支继续验证视频列表到右下刷新按钮的 tvOS 焦点导航。真机（Apple TV 4K）浏览、搜索、扫码登录、视频/弹幕播放、设置、四方向/Select/Menu 均正常。
 
 > 本项目为个人学习与自用性质的社区移植，与 bilibili 及 wiliwili 官方无关。安装到真机需自备 Apple ID 开发者签名。
 
@@ -34,12 +34,13 @@
 | 0009 | wiliwili | 退出路径清理 |
 | 0010 | borealis | Siri Remote 改走 UIKit press → SDL keyboard，系统级区分方向/Select/Menu |
 | 0011 | wiliwili | Siri Remote Play/Pause（Pause scancode）直达播放器 `togglePlay()` |
+| 0012 | wiliwili | tvOS 视频列表最右卡片继续按右进入刷新按钮，按左返回列表焦点 |
 
 移植全程的踩坑记录（依赖装配矩阵、CMake pkg-config 吞 `-framework`、actool Brand Assets 结构、curl 交叉编译 try_run 等）见 `docs/`。
 
 ## Roadmap / 非目标
 
-- Siri Remote 基础上下左右/确定/返回已验证；Play/Pause 在 feature 分支开发，惯性滑动、长按和完整原生焦点体验不在本轮范围
+- Siri Remote 基础上下左右/确定/返回已验证；Play/Pause 与刷新按钮焦点导航在 feature 分支验证，惯性滑动、长按和完整原生焦点体验不在本轮范围
 - 不上架 App Store，不提供绕过签名的分发
 
 ## 致谢
